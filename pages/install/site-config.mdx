@@ -154,6 +154,13 @@ day_in_week - dny v týdnu, kdy se má uloha spouštět ['0', '1', '5'] 0 = ned�
         'months' => ['*'],
         'days_in_week' => ['*'],
     ],
+    'sync_oris_event_statuses' => [
+        'active' => true,
+        'hours' => ['*'],
+        'days_in_month' => ['*'],
+        'months' => ['*'],
+        'days_in_week' => ['*'],
+    ],
 ],
 
 ```
@@ -164,7 +171,12 @@ day_in_week - dny v týdnu, kdy se má uloha spouštět ['0', '1', '5'] 0 = ned�
 - **mail_monthly_user_debit_report** - report uživatelů, kteří mají záporný stav uživatelského konta, e-mail chodí na roli Finančník
 - **mail_weekly_user_event_summary** - měsíční souhrn nadcházejících akcí, chodí na uživatele, kteří mají tento report zapnut
 - **mail_entry_ends_to_pay** - e-mail na finančníka v hodinu kdy byl ukončen pro zaplacení startovného
+- **sync_oris_event_statuses** - stahuje z ORIS stav platby startovného a zveřejnění startovky a výsledků pro závody v okně 14 dní zpět až 45 dní dopředu, kde má klub aktivní přihlášky; vyřízené závody (výsledky zveřejněné a nic k doplatku) přeskakuje
 - **mail_pre_race_summary** - souhrn před závodem pro přihlášené závodníky. Hodinu odeslání si volí uživatel, proto ponechte `hours => ['*']`.
+
+:::warning{title="sync_oris_event_statuses doplňte ručně"}
+Soubor `config/site-config.php` se při deployi nepřepisuje. Blok `sync_oris_event_statuses` je nutné **ručně doplnit** na každém webu, jinak se stav ORIS na pozadí neobnovuje. Při otevření stránky přihlášek se obnoví jen stav starší než hodina.
+:::
 
 :::info{title="Notifikace závislé na hodině"}
 Souhrn novinek a upozornění na konec přihlášek spouští plánovač (`schedule:run`) jednou za hodinu; každý uživatel dostane e-mail v hodině, kterou má nastavenou. Plánovač proto musí být volán alespoň hodinově. Více v [dokumentaci pro vývojáře](/develop/notifikacni-emaily).

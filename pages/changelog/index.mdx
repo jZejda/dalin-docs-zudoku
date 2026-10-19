@@ -5,10 +5,14 @@
 ### ✨ Nové funkce
 
 - **Favicona klubu** — v Nastavení klubu (sekce Veřejný web a sociální sítě) lze nahrát vlastní ikonu webu (ICO nebo PNG do 512 kB). Zobrazí se v administraci i na veřejném webu. Více v [nápovědě](/napoveda/nastaveni-klubu).
+- **Stav platby startovného z ORIS** — v záhlaví stránky přihlášek k závodu je plné logo ORIS, ikony startovky a výsledků (šedé, dokud nejsou zveřejněné) a pro správce klubu, správce závodů a finančníky pilulka **Nezaplaceno / Doplatit / Zaplaceno / Přeplatek** na samostatném řádku. Po kliknutí se zobrazí rozpad částky, účet pořadatele, variabilní symbol a QR platba. Stav „uhrazeno“ odpovídá tomu, co pořadatel zapsal do ORIS. Více v [nápovědě](/napoveda/stranka-zavod-detail).
+- **QR platba v e-mailu** — upozornění správce plateb na konec přihlášek nově obsahuje zbývající částku, číslo účtu, variabilní symbol a QR platbu. Více v [nápovědě](/napoveda/odeslane-emaily).
 
 ### 🔧 Vylepšení
 
 - **Adresa s www** — `www.<doména>` se nově přesměruje na doménu bez `www`, takže nahrávání obrázků v administraci funguje i při otevření webu přes `www`.
+- **Odstraněn widget** s platbou na detailu závodu, nahradila ho pilulka v záhlaví stránky přihlášek.
+- **Technické** — tabulka `sport_event_oris_statuses`, úloha plánovače `sync_oris_event_statuses` (po nasazení ji **ručně doplňte do `config/site-config.php`** na každém webu) a služby `OrisEventStatusRefresher` a `QrPayment`. Popis v [dokumentaci](/develop/oris-platba-startovneho).
 
 ## Verze 13.5.1 <Badge type="info" text="10.2026" />
 

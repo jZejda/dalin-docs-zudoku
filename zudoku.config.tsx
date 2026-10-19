@@ -459,6 +459,11 @@ const config: ZudokuConfig = {
           file: "develop/bank-module",
           label: "Modul Napojení na banku",
         },
+        {
+          type: "doc",
+          file: "develop/oris-platba-startovneho",
+          label: "ORIS stav a platba startovného",
+        },
       ],
     },
     {

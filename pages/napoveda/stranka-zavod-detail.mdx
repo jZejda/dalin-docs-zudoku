@@ -22,6 +22,35 @@ U každé přihlášky se zobrazuje datum a čas jejího vytvoření a barevný 
 - 🟢 **1. termín / 2. termín / 3. termín** — přihláška vznikla v rámci daného termínu přihlášek
 - 🟠 **Po termínu** — přihláška vznikla až po poslední uzávěrce
 
+## Hlavička stránky přihlášek <Badge type="info" text="SPRÁVCE" />
+
+Stránka přihlášek k závodu (**Přihlášky** v detailu závodu) má v záhlaví ORIS část. Ta ukazuje, co o závodu ví ORIS.
+
+- **Logo ORIS** — odkaz na závod v ORIS.
+- **Startovka a výsledky** — dvě ikony. Dokud je pořadatel nezveřejní, jsou šedé. Po zveřejnění se zbarví a vedou přímo na startovku, resp. výsledky. Tooltip u nezveřejněné ikony vysvětluje proč: startovka se obvykle zveřejňuje 2–3 dny před závodem, výsledky nejdříve v den závodu.
+- **Stav platby startovného** — barevná pilulka na samostatném řádku pod logem ORIS. Vidí ji jen **Správce klubu**, **Správce závodů**, **Finančník** a **Super admin**.
+
+### Stav platby
+
+| Stav | Význam |
+|---|---|
+| **Nezaplaceno** | klub zatím nic nezaplatil; pilulka ukazuje i částku, např. „Nezaplaceno 520 Kč“ |
+| **Doplatit** | zaplaceno jen část; pilulka ukazuje zbývající částku, např. „Doplatit 160 Kč“ |
+| **Zaplaceno** | vyrovnáno |
+| **Přeplatek** | klub zaplatil víc, než měl |
+
+Kliknutím na pilulku se otevře okno s podrobnostmi:
+
+- rozpad částky na startovné, půjčení čipu (SI) a služby,
+- kolik je zaplaceno a kolik zbývá doplatit,
+- číslo účtu pořadatele a variabilní symbol,
+- **QR platba** pro rychlou úhradu z bankovní aplikace (zobrazí se, pokud je co doplatit a pořadatel uvedl tuzemský účet),
+- tlačítko **Načíst znovu**, které stav obnoví z ORIS.
+
+:::info{title="Stav „uhrazeno“ je to, co zapsal pořadatel"}
+Údaje pochází z ORIS. „Zaplaceno“ znamená, že pořadatel platbu **zapsal do ORIS**. Mezi odesláním peněz a zápisem proto může být zpoždění. Stav se načte při otevření stránky, pokud je starší než hodina, a navíc ho každou hodinu obnovuje plánovač.
+:::
+
 ### Další záložky
 
 - **Platby** — sloupec **Vyúčtování** vidí jen uživatelé s oprávněním k Financím členů. Odkaz **Otevřít** se zobrazí jen u závodníků, kteří mají k závodu nějakou platbu, u ostatních je „—“.

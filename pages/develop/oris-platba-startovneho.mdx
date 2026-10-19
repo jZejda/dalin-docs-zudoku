@@ -1,0 +1,63 @@
+# ORIS stav a platba startovného
+
+Technický popis ukládání stavu závodu z ORIS (platba startovného klubu, zveřejnění startovky a výsledků) a sestavování QR plateb. Uživatelský popis je v [nápovědě k detailu závodu](/napoveda/stranka-zavod-detail).
+
+## Data
+
+Tabulka `sport_event_oris_statuses` (model `SportEventOrisStatus`, relace `SportEvent::orisStatus`, jeden řádek na závod) obsahuje:
+
+- `bank_account` — účet pořadatele,
+- `starts_count`, `results_count` — počty ve startovce a ve výsledcích,
+- `fee_entry`, `fee_si`, `fee_service`, `fee_total` — rozpad poplatků,
+- `paid`, `to_be_paid`, `currency`, `payment_vs` — zaplaceno, zbývá, měna a variabilní symbol,
+- `fetched_at` — čas posledního načtení.
+
+Stav platby určuje enum `OrisPaymentState::fromAmounts($paid, $toBePaid)`: `to_be_paid < 0` je přeplatek, `== 0` zaplaceno, `paid > 0` doplatit, jinak nezaplaceno.
+
+## Volání ORIS
+
+- `OrisApiService::getEventOverview()` — ORIS `getEvent`, vrací `EventOverview` (účet pořadatele, počty startů a výsledků).
+- `OrisApiService::getEventClubBalance()` — vyúčtování klubu (podle `club.abbr`) z ORIS `getEventBalance`.
+
+## Obnovování
+
+`OrisEventStatusRefresher`:
+
+- `refresh()` — načte a uloží stav, při chybě ORIS vyhodí `HttpClientException`,
+- `refreshIfStale()` — obnoví jen chybějící nebo starší než `STALE_AFTER_MINUTES` (60),
+- `refreshQuietly()` — chybu ORIS jen zaloguje do kanálu `site` a vrátí uložený stav.
+
+Cron úloha `SyncOrisEventStatuses` (klíč `sync_oris_event_statuses`) obnovuje závody s aktivními přihláškami klubu v okně `DAYS_BACK = 14` až `DAYS_AHEAD = 45` dní; vyřízené závody (výsledky a nic k doplatku) přeskakuje.
+
+:::warning{title="Ruční doplnění konfigurace"}
+`config/site-config.php` se při deployi nepřepisuje. Blok `sync_oris_event_statuses` je nutné doplnit ručně na každém webu, viz [konfigurace webu](/install/site-config).
+:::
+
+## Rozhraní
+
+Livewire komponenta `OrisEventHeader` tvoří ORIS část hlavičky stránky přihlášek. Stav se obnovuje přes `wire:init` po vykreslení stránky, takže pomalý ORIS stránku nezdrží. Platbu vidí jen role z `OrisEventHeader::canSeePayment()` (Super admin, Správce klubu, Správce závodů, Finančník).
+
+Logo ORIS je `public/images/brands/oris-logo.svg` (oficiální podznačka). Z SVG byl odstraněn globální `<style>`, aby nepřebarvoval jiná SVG na stránce.
+
+## QR platba
+
+- `CzechBankAccount::parse()` zpracuje účet `[předčíslí-]číslo/kód`, `toIban()` spočítá IBAN bez bcmath.
+- `QrPayment` sestaví SPAYD 1.0 (`ACC`, `AM`, `CC`, `X-VS`, `MSG`); variabilní symbol jen číselný do 10 číslic, zpráva v ASCII do 60 znaků.
+- `toSvgDataUri()` slouží pro web, `toPng()` pro e-mail a vyžaduje rozšíření GD (bez něj vrací `null`).
+- QR kód generuje knihovna `chillerlan/php-qrcode`.
+
+## E-mail
+
+`EntryEndsToPay` obsahuje zbývající doplatek, účet, VS a QR platbu; u uhrazeného závodu jen „Podle ORIS uhrazeno“. Šablony jsou `club/payment.blade.php` v `resources/views/vendor/mail/html` a `.../text`.
+
+:::warning{title="Gitignorovaný adresář vendor"}
+Adresář `resources/views/vendor` je v `.gitignore`. Mailové komponenty v něm je nutné do gitu přidávat přes `git add -f`.
+:::
+
+## Demo
+
+`DemoSportEventOrisStatusSeeder` vytváří stavy s fiktivními ORIS ID od 990001. V demo módu (`config('demo.enabled')`) se ORIS nevolá a tlačítko **Načíst znovu** se nezobrazuje.
+
+## Testy
+
+`tests/Feature/OrisEventStatusTest.php`, `tests/Unit/Services/Payment/QrPaymentTest.php`, `tests/Feature/Cron/EntryEndsToPayCronTest.php`.
