@@ -34,6 +34,14 @@ Sekce **Veřejný web a sociální sítě** obsahuje údaje pro vyhledávače (S
 - **Výchozí obrázek pro sdílení** — JPG nebo PNG ve velikosti 1200 × 630 px (např. logo na barvách klubu). Použije se v náhledu odkazu na Facebooku, WhatsAppu apod. u stránek bez vlastního obrázku.
 - **Logo klubu** — čtvercové PNG nebo JPG, alespoň 112 × 112 px. Vyhledávače ho mohou zobrazit u výsledků klubu.
 - **Favicona** — malá ikona webu v záložce prohlížeče a v záložkách (administrace i veřejný web). Soubor ICO nebo čtvercové PNG (např. 48 × 48 px), nejvýše 512 kB. Formát SVG se nepodporuje. Po nahrání nového souboru se starý automaticky smaže. Pokud ikonu nenahrajete, použije se výchozí ikona DaLinu.
+- **Logo odesílatele e-mailů (BIMI)** — logo, které Gmail, Apple Mail nebo Yahoo zobrazí u e-mailů z klubové domény. Nahrává se pod faviconou jako soubor SVG ve formátu SVG Tiny PS. Požadavky na soubor:
+  - nejvýše 32 kB,
+  - čtvercový `viewBox` (např. `0 0 512 512`),
+  - kořenový prvek `<svg>` s `version="1.2"` a `baseProfile="tiny-ps"` a bez atributů `x` a `y`,
+  - neprázdný prvek `<title>` s názvem klubu,
+  - bez skriptů, obrázků, odkazů, animací a externích zdrojů, bez DOCTYPE a ENTITY.
+
+  Nevyhovující soubor aplikace odmítne s popisem chyby. Po nahrání přidejte do DNS záznam TXT na `default._bimi.<vaše doména>` s hodnotou, kterou aplikace ukáže v popisku pole (`v=BIMI1; l=<adresa loga>; a=`). Logo se zobrazí jen při nastavení DMARC `p=quarantine` nebo `p=reject`; Gmail a Apple Mail navíc vyžadují certifikát VMC nebo CMC (jeho adresa se doplní za `a=`). Bez DNS záznamu se logo u e-mailů nezobrazí.
 - **Profily na sociálních sítích** — celé adresy profilů klubu (Facebook, Instagram, Strava…). Každou potvrďte klávesou Enter. Logo a profily se zobrazují i v e-mailech.
 
 :::tip{title="Vyplňte po aktualizaci"}

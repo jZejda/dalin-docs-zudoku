@@ -1,10 +1,18 @@
 # Novinky v aktuální verzi
 
+## Verze 13.6.1 <Badge type="info" text="10.2026" />
+
+### 🔧 Vylepšení
+
+- **Rychlejší veřejný web** — mobilní menu a rozbalovací nabídka „Klub“ už nepoužívají knihovnu Flowbite, ale Alpine. Každá veřejná stránka se načítá s o zhruba 130 kB (asi 30 kB po kompresi) méně JavaScriptu; vzhled a ovládání zůstávají stejné. Zmizel také nefunkční požadavek na skript Preline (chyba 404) na stránkách `/stranka`, `/startovka` a `/vysledky`.
+- **Technické** — Symfony 8, icalendar-generator 3 (vícedenní akce v kalendáři dál končí posledním dnem) a Guzzle 8. Odstraněny nepoužívané balíčky: npm (v `package.json` zůstalo jen 5 build nástrojů v `devDependencies`), `spatie/laravel-markdown` a zbytky pluginu Curator. Bez migrací a změn konfigurace.
+
 ## Verze 13.6.0 <Badge type="info" text="10.2026" />
 
 ### ✨ Nové funkce
 
 - **Favicona klubu** — v Nastavení klubu (sekce Veřejný web a sociální sítě) lze nahrát vlastní ikonu webu (ICO nebo PNG do 512 kB). Zobrazí se v administraci i na veřejném webu. Více v [nápovědě](/napoveda/nastaveni-klubu).
+- **BIMI logo odesílatele** — v Nastavení klubu pod faviconou lze nahrát logo ve formátu SVG Tiny PS, které poštovní klienti zobrazují u e-mailů od klubu. Více v [nápovědě](/napoveda/nastaveni-klubu).
 - **Stav platby startovného z ORIS** — v záhlaví stránky přihlášek k závodu je plné logo ORIS, ikony startovky a výsledků (šedé, dokud nejsou zveřejněné) a pro správce klubu, správce závodů a finančníky pilulka **Nezaplaceno / Doplatit / Zaplaceno / Přeplatek** na samostatném řádku. Po kliknutí se zobrazí rozpad částky, účet pořadatele, variabilní symbol a QR platba. Stav „uhrazeno“ odpovídá tomu, co pořadatel zapsal do ORIS. Více v [nápovědě](/napoveda/stranka-zavod-detail).
 - **QR platba v e-mailu** — upozornění správce plateb na konec přihlášek nově obsahuje zbývající částku, číslo účtu, variabilní symbol a QR platbu. Více v [nápovědě](/napoveda/odeslane-emaily).
 
@@ -12,7 +20,13 @@
 
 - **Adresa s www** — `www.<doména>` se nově přesměruje na doménu bez `www`, takže nahrávání obrázků v administraci funguje i při otevření webu přes `www`.
 - **Odstraněn widget** s platbou na detailu závodu, nahradila ho pilulka v záhlaví stránky přihlášek.
+- **Aktualizace závislostí** — Laravel 13.38, Filament 5.10, Excel 4, Pest 5 a laravel/mcp 1.x.
 - **Technické** — tabulka `sport_event_oris_statuses`, úloha plánovače `sync_oris_event_statuses` (po nasazení ji **ručně doplňte do `config/site-config.php`** na každém webu) a služby `OrisEventStatusRefresher` a `QrPayment`. Popis v [dokumentaci](/develop/oris-platba-startovneho).
+
+### 🪲 Opravy
+
+- **Export přihlášek** — hromadný export přihlášek už nepadá na sloupci „Půjčit čip“.
+- **Souhrn před závodem a startovka** — zrušené přihlášky se do souhrnu před závodem ani do synchronizace startovky už nezapočítávají.
 
 ## Verze 13.5.1 <Badge type="info" text="10.2026" />
 
