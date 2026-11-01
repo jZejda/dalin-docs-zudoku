@@ -13,6 +13,57 @@ Stránka je dále rozdělena do čtyř záložek (v levém sloupci):
 - **Ostatní** — kdo vás může přihlašovat na závody
 - **API klíč** — správa klíče pro přístup k API
 
+## Hromadný e-mail uživatelům
+
+Správci mohou z nástěnky rozeslat e-mail vybraným skupinám uživatelů — třeba pozvánku na klubovou
+schůzi, připomínku placení příspěvků nebo informaci pro všechny trenéry. Akce je v pravém horním
+rohu nástěnky pod tlačítkem **Akce → Pošli e-mail** a mají ji k dispozici role **Administrátor**,
+**Správce závodů**, **Správce financí** a **Organizátor závodů**. Ostatním uživatelům se tlačítko
+**Akce** nezobrazí.
+
+Ve formuláři vyplníte:
+
+| Pole | Popis |
+|---|---|
+| **Předmět zprávy** | Předmět e-mailu; systém před něj doplní zkratku klubu |
+| **Adresa pro odpovědi** | Kam půjdou odpovědi příjemců. Předvyplní se váš e-mail, můžete ho změnit (např. na adresu klubu) nebo smazat — pak se odpovědi vrátí na odesílací adresu systému |
+| **Cílová skupina uživatelů podle role** | Komu se e-mail pošle, viz níže. Lze vybrat více skupin najednou |
+| **Zpráva** | Text e-mailu; podporuje Markdown (tučné písmo, odkazy, odrážky…) |
+
+### Komu se e-mail pošle
+
+Cílových skupin můžete vybrat několik; příjemci se sčítají.
+
+| Volba | Komu e-mail přijde |
+|---|---|
+| **Všem aktivním uživatelům** | Všem uživatelům s aktivním účtem — bez ohledu na roli, tedy i těm, kteří žádnou roli nemají |
+| **Člen** | Aktivním uživatelům s rolí Člen |
+| **Správce závodů** | Aktivním uživatelům s rolí Správce závodů |
+| **Redaktor** | Aktivním uživatelům s rolí Redaktor |
+| **Organizátor závodů** | Aktivním uživatelům s rolí Organizátor závodů |
+| **Správce financí** | Aktivním uživatelům s rolí Správce financí |
+
+Pravidla výběru:
+
+- **Neaktivním účtům** se e-mail nikdy neposílá, ani když mají vybranou roli. Aktivitu účtu
+  nastavuje správce v [administraci uživatelů](jak-zalozit-uzivatele).
+- Kdo spadá do **více vybraných skupin** (např. je Člen i Správce závodů), dostane e-mail **jen jednou**.
+- Pokud zvolíte **Všem aktivním uživatelům**, další vybrané skupiny už výběr nerozšíří — tato volba
+  obsahuje všechny.
+
+Po odeslání se zobrazí, **kolika uživatelům** byl e-mail zařazen k odeslání. Pokud výběru neodpovídá
+nikdo, e-mail se neodešle a uvidíte upozornění — zkontrolujte výběr skupin.
+
+:::note
+E-maily se neodesílají okamžitě, ale z fronty, kterou systém zpracovává **každých 5 minut**. Odeslané
+zprávy najdete v přehledu [Odeslané e-maily](odeslane-emaily).
+:::
+
+:::tip
+Chcete napsat jen závodníkům přihlášeným na konkrétní závod? Použijte místo toho
+[upozornění přihlášeným závodníkům](jak-poslat-upozorneni-prihlasenym-zavodnikum) přímo v detailu závodu.
+:::
+
 ## Můj profil a avatar
 
 Stránka **Můj profil** (v menu ve skupině **Ostatní**, `/admin/other/profile`) je samostatná od
