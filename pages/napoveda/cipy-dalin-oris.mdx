@@ -1,0 +1,52 @@
+# Čipy Dalin × ORIS <Badge type="info" text="SPRÁVCE" />
+
+Stránka **Nastavení → Čipy Dalin × ORIS** (`/admin/config/si-chips`) porovnává SI čipy všech registrací v Dalinu s čipy
+členů klubu v ORISu. Rozdíly můžete u každé registrace vyřešit jedním kliknutím – převzít čip z ORISu, nebo ho do ORISu odeslat.
+
+:::info{title="Co je potřeba"}
+Klub musí mít v ORISu klubový klíč (nastavuje správce serveru, viz [konfigurace](/install/site-config)). Přístup ke stránce
+se uděluje oprávněním v [rolích](/napoveda/role-v-aplikaci).
+:::
+
+## Co stránka ukazuje
+
+Tabulka má sloupce **Registrace** (jméno a registrační číslo), **Čipy v Dalinu**, **Čipy v ORISu** a **Stav**.
+Čip je zobrazen s číslem, sportem a typem.
+
+| Stav | Význam |
+|---|---|
+| Shodné | Čipy jsou v obou systémech stejné (na pořadí nezáleží) |
+| Liší se | Obě strany čip mají, ale jiný |
+| Chybí v ORISu | V ORISu není žádný čip |
+| Chybí v Dalinu | V Dalinu není žádný čip |
+| Nenalezen v ORISu | Registrace se v ORISu nenašla (hledá se podle ORIS ID, jinak podle registračního čísla) |
+| Nelze zjistit | ORIS se nepodařilo načíst |
+
+## Filtry
+
+- **Jen aktivní registrace** – ve výchozím stavu zapnuto,
+- **Jen rozdíly** – skryje shodné registrace,
+- **Stav** – zobrazí jen vybraný stav.
+
+## Obnovení dat
+
+Seznam členů klubu se z ORISu načítá a pamatuje se 10 minut. Tlačítko **Obnovit z ORISu** v záhlaví načte čerstvá data.
+
+## Akce u řádku
+
+Obě akce se před provedením potvrzují dialogem s popisem změny.
+
+1. **Převzít z ORISu** – čipy registrace v Dalinu se nahradí čipy z ORISu. První čip se stane výchozím, ostatní dalšími.
+   Akce je dostupná jen tehdy, když má ORIS nějaký čip.
+2. **Odeslat do ORISu** – čipy registrace v ORISu se nahradí čipy z Dalinu. Ostatní údaje osoby v ORISu zůstanou beze změny.
+   Akce je dostupná jen tehdy, když má Dalin nějaký čip.
+
+## Omezení
+
+:::warning{title="Na co si dát pozor"}
+- Pokud má osoba v ORISu **prázdný e-mail nebo adresu**, ORIS zápis odmítne. Dalin to oznámí; údaje je nutné doplnit přímo v ORISu.
+- **Mazání obsazeného slotu** v ORISu nebylo ověřeno.
+- Prázdná strana nikdy nesmaže druhou: prázdný ORIS nesmaže čipy v Dalinu a prázdný Dalin nesmaže čipy v ORISu.
+:::
+
+Členové si čipy upravují sami ve svém [závodním profilu](/napoveda/member-race-profile).

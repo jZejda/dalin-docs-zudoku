@@ -42,5 +42,38 @@ Profil přesune správce na jiného uživatele, na profilu zůstanou vazby na z�
  - **ORIS ID** (volitelné / povinné pokud se chcete hlásit do závodů spravovaných ORISem)
  - Adresa (nepovinné)
     - město, ulice ... (pokud se bude rozšiřovat například na spolujízdy apod.)
- - **SI** - číslo čipu
+ - **SI** - výchozí čip: číslo, **sport** (Vše / OB / LOB / MTBO / TRAIL) a **typ** (SI kontaktní, SI bezkontaktní, SI bezkon. BS11, manuální, ToePunch)
+ - **Další čipy** - až dva další čipy, např. jiný čip pro MTBO
  - **licence** - pro jednotlivé sporty
+
+## Více čipů
+
+Svůj profil najdete v menu **Ostatní → Moje registrace**. Pokud závodíte s více čipy (například jiný čip na MTBO než na OB), nastavte si je v sekci **SI**:
+
+1. Vyplňte **výchozí čip** – jeho číslo, sport a typ. Sport „Vše“ znamená, že čip platí pro všechny sporty.
+2. Tlačítkem **Přidat čip** přidejte až dva **další čipy** a ke každému zvolte sport a typ.
+3. Uložte profil.
+
+Při přihlášce na závod se předvyplní čip podle sportu závodu. Pokud pro daný sport žádný čip nemáte,
+použije se čip platný pro všechny sporty a nakonec výchozí čip.
+
+:::info{title="ORIS umí uložit nejvýše tři čipy"}
+Výchozí čip a další dva čipy dohromady jsou maximum, které lze uložit i v ORISu.
+:::
+
+### Aktualizace čipu také v ORISu
+
+Pokud je váš profil propojený s ORISem a po uložení se čipy v Dalinu liší od těch v ORISu, zobrazí se dialog
+**„Aktualizovat čip také v ORISu?“** s oběma variantami. Je lepší mít čip aktuální v obou systémech –
+při přihlášení přímo na závodech a na soupisky štafet se bere čip z ORISu.
+
+- **Ano, aktualizovat v ORISu** – čipy v ORISu se nastaví podle Dalinu. Ostatní údaje v ORISu zůstanou beze změny.
+- **Ne, nechat** – v ORISu se nic nemění.
+
+Rozdíl vás upozorní i hláška v záhlaví úpravy profilu („Čip v ORISu se liší…“) a kdykoli ho můžete odeslat
+tlačítkem **Synchronizovat čip do ORISu**.
+
+:::warning{title="ORIS zápis odmítne"}
+Pokud v ORISu chybí povinné údaje (e-mail nebo adresa), čipy se zapsat nepodaří a Dalin vás na to upozorní.
+Doplňte údaje v ORISu a zkuste to znovu.
+:::

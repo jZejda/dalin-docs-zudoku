@@ -1,0 +1,57 @@
+# SI čipy Dalin × ORIS
+
+Technický popis více SI čipů v závodním profilu a synchronizace s ORISem (čtení i zápis). Uživatelský popis je v [nápovědě](/napoveda/cipy-dalin-oris).
+
+## Datový model
+
+- `user_race_profiles.si` zůstává **výchozím čipem**. Nové sloupce `si_sport` a `si_type` (výchozí hodnota 0) používají číslování ORISu.
+- Tabulka `user_race_profile_chips` (model `UserRaceProfileChip`, relace `UserRaceProfile::chips()`) drží nejvýše 2 další čipy: `si`, `sport`, `type`, `sort_order`, cascade delete. ORIS ukládá celkem 3 čipy.
+- Enumy: `SiChipSport` (0 Vše, 1 OB, 2 LOB, 3 MTBO, 4 TRAIL – shodné s `sport_lists.id`), `SiChipType` (0–5, shodné s ORIS `sitype*`) a `SiSyncStatus` (`in_sync`, `differs`, `missing_in_oris`, `missing_in_dalin`, `not_linked`, `unknown`).
+- Čip pro přihlášku vybírá `UserRaceProfile` v tomto pořadí: čip určený pro sport závodu, čip pro „Vše“ (výchozí první), nakonec výchozí čip.
+- Formulář sdílí `App\Filament\Forms\Components\SiChipsSection` (profil člena i relation manager).
+
+## Služby `app/Services/SiChips/`
+
+| Třída | Úloha |
+|---|---|
+| `OrisSiClient` | čtení `getClubUserList`, zápis `editPerson`, cache |
+| `OrisClubMember`, `SiChipData` | datové objekty |
+| `SiChipComparator` | porovnání množin čipů (na pořadí nezáleží); člen se páruje podle `oris_id`, jinak podle `reg_number` |
+| `SiChipImporter` | ORIS → Dalin, v transakci; prázdný ORIS nikdy nesmaže čipy v Dalinu |
+| `SiChipPusher` | Dalin → ORIS; prázdný Dalin nikdy nesmaže čipy v ORISu |
+| `OrisSiException` | chyby s lokalizovanou zprávou (`lang/*/si-chip.php`) |
+
+## ORIS metody
+
+- **`getClubUserList`** vyžaduje klubový klíč `ORIS_GENERAL_CLUBKEY` (`site-config.oris_credentials.general.clubkey`).
+- **`editPerson`** nemá známou bezpečnou částečnou aktualizaci. Zápis proto probíhá jako **read-modify-write**: záznam osoby se vždy načte čerstvě (`clubMembers(true)`), pošle se zpět celý a změní se jen sloty `si`, `si2`, `si3`, `sisport*`, `sitype*`.
+- Povinná pole (`firstname`, `lastname`, `email`, `street`, `city`, `zip`, `country`) se **nikdy neposílají prázdná**. Chybí-li v ORISu některé, vznikne výjimka `person_incomplete` a nic se neodešle.
+- Neplatné číselné hodnoty `0` (GPS, `IOFID`) se vynechávají.
+
+## Cache
+
+Seznam členů klubu se cachuje pod klíčem `oris.club-members-si.v2` na 600 s. Ukládají se **jen prostá pole**: Laravel 13 má `serializable_classes=false` a vlastní třídy by se z cache neobnovily. `OrisClubMember` proto má `toArray()` / `fromArray()`.
+
+## Uživatelské rozhraní
+
+- `EditUserRaceProfile` – po uložení (`afterSave`) zruší cache a pokud se čipy liší, otevře dialog „Aktualizovat čip také v ORISu?“. Záhlaví ukazuje rozdíl, v hlavičce je akce `sync_si_to_oris`.
+- `SiChipOverview` (cluster Config, slug `si-chips`, `HasPageShield`) – tabulka, filtry a akce `pull_from_oris` / `push_to_oris`.
+
+## Příkaz
+
+```bash
+php artisan oris:si-push {reg_number}          # dry-run, vypíše parametry editPerson
+php artisan oris:si-push {reg_number} --send   # zápis do ORISu
+```
+
+Dry-run osobní údaje skrývá (vypisuje jen délku), čipová pole a `userid` zobrazí. Po `--send` vypíše čipy, které ORIS drží nově.
+
+## Nasazení
+
+1. Spustit migrace.
+2. `dep shield:generate` a přidělit rolím oprávnění `View:SiChipOverview`.
+3. Nastavit `ORIS_GENERAL_CLUBKEY` v `.env` (viz [konfigurace](/install/site-config)).
+
+## Testy
+
+`tests/Feature/SiChipOverviewTest.php`, `tests/Feature/UserRaceProfileChipsTest.php`.

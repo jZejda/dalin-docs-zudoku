@@ -336,6 +336,12 @@ const config: ZudokuConfig = {
             },
             {
               type: "doc",
+              file: "napoveda/cipy-dalin-oris",
+              label: "Čipy Dalin × ORIS",
+              icon: "nfc",
+            },
+            {
+              type: "doc",
               file: "napoveda/bankovni-napojeni",
               label: "Bankovní napojení",
               icon: "landmark",
@@ -463,6 +469,11 @@ const config: ZudokuConfig = {
           type: "doc",
           file: "develop/oris-platba-startovneho",
           label: "ORIS stav a platba startovného",
+        },
+        {
+          type: "doc",
+          file: "develop/si-cipy-oris",
+          label: "SI čipy Dalin × ORIS",
         },
       ],
     },
