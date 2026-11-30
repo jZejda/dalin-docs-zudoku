@@ -27,7 +27,7 @@ Ve formuláři vyplníte:
 |---|---|
 | **Předmět zprávy** | Předmět e-mailu; systém před něj doplní zkratku klubu |
 | **Adresa pro odpovědi** | Kam půjdou odpovědi příjemců. Předvyplní se váš e-mail, můžete ho změnit (např. na adresu klubu) nebo smazat — pak se odpovědi vrátí na odesílací adresu systému |
-| **Cílová skupina uživatelů podle role** | Komu se e-mail pošle, viz níže. Lze vybrat více skupin najednou |
+| **Cílová skupina příjemců** | Komu se e-mail pošle, viz níže. Lze vybrat více skupin najednou |
 | **Zpráva** | Text e-mailu; podporuje Markdown (tučné písmo, odkazy, odrážky…) |
 
 ### Komu se e-mail pošle
@@ -37,6 +37,7 @@ Cílových skupin můžete vybrat několik; příjemci se sčítají.
 | Volba | Komu e-mail přijde |
 |---|---|
 | **Všem aktivním uživatelům** | Všem uživatelům s aktivním účtem — bez ohledu na roli, tedy i těm, kteří žádnou roli nemají |
+| **Všem aktivním uživatelům a jejich závodním profilům** | Na e-maily všech aktivních účtů a navíc na e-maily vyplněné v jejich aktivních závodních profilech (typicky vlastní adresy dětí) |
 | **Člen** | Aktivním uživatelům s rolí Člen |
 | **Správce závodů** | Aktivním uživatelům s rolí Správce závodů |
 | **Redaktor** | Aktivním uživatelům s rolí Redaktor |
@@ -47,11 +48,14 @@ Pravidla výběru:
 
 - **Neaktivním účtům** se e-mail nikdy neposílá, ani když mají vybranou roli. Aktivitu účtu
   nastavuje správce v [administraci uživatelů](jak-zalozit-uzivatele).
-- Kdo spadá do **více vybraných skupin** (např. je Člen i Správce závodů), dostane e-mail **jen jednou**.
-- Pokud zvolíte **Všem aktivním uživatelům**, další vybrané skupiny už výběr nerozšíří — tato volba
-  obsahuje všechny.
+- Na **každou e-mailovou adresu** přijde e-mail **jen jednou** — i když uživatel spadá do více vybraných
+  skupin, má stejnou adresu v závodním profilu, nebo jednu adresu sdílí více profilů. Na velikosti
+  písmen v adrese nezáleží.
+- Závodní profil se započítá, jen když je **aktivní on i účet**, ke kterému patří. Profily bez e-mailu
+  nebo s neplatnou adresou (např. dvě adresy v jednom poli) se přeskočí.
+- Volby **Všem aktivním uživatelům…** už obsahují všechny účty, takže vybrané role výběr nerozšíří.
 
-Po odeslání se zobrazí, **kolika uživatelům** byl e-mail zařazen k odeslání. Pokud výběru neodpovídá
+Po odeslání se zobrazí, **na kolik adres** byl e-mail zařazen k odeslání. Pokud výběru neodpovídá
 nikdo, e-mail se neodešle a uvidíte upozornění — zkontrolujte výběr skupin.
 
 :::note
